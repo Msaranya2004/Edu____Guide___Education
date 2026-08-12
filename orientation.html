@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orientation | EduGuide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="index.html"><img src="logo.png" alt="EduGuide Logo"></a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="orientation.html">Orientation</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>Student Orientation</h1>
+  <div class="panel">
+    <h2>Orientation Programme</h2>
+    <p><b>Welcome Session:</b> Introduction to college and portal.</p>
+    <p><b>Academic Session:</b> Course and semester guidance.</p>
+    <p><b>Library & Lab:</b> Facilities and usage rules.</p>
+    <p><b>Student Support:</b> Mentoring and academic assistance.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Orientation Registration</h2>
+    <form class="form" id="orientationForm">
+      <label>Student Name
+        <input type="text" id="studentName" placeholder="Enter your name" required>
+      </label>
+      <label>Register Number
+        <input type="text" id="registerNumber" placeholder="Enter register number" required>
+      </label>
+      <label>Department
+        <select id="department" required>
+          <option value="">Select department</option>
+          <option>M.Sc Computer Science</option>
+          <option>B.Sc Computer Science</option>
+          <option>BCA</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Orientation Date
+        <input type="date" id="orientationDate" required>
+      </label>
+      <button class="btn" type="submit">Submit Orientation</button>
+    </form>
+    <p id="orientationMessage" class="message"></p>
+  </div>
+
+  <a href="dashboard.html">← Dashboard</a>
+</main>
+
+<script>
+document.getElementById("orientationForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("orientationMessage").textContent =
+    "✓ Orientation registration submitted successfully!";
+  this.reset();
+});
+</script>
+
+<a href="logout.html" class="logout-btn" onclick="return confirm('Are you sure you want to logout?')">Logout</a>
+</body>
+</html>

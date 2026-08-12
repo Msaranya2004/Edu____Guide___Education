@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduGuide Education - Admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fb;color:#222}
+.header{background:#fff;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.header img{width:230px;height:72px;object-fit:contain}.nav a{margin:0 7px;text-decoration:none;color:#333;font-weight:600}
+.logout{background:#dc3545;color:#fff!important;padding:9px 14px;border-radius:6px}
+.container{max-width:1200px;margin:30px auto;padding:0 18px}h1{color:#173b7a}
+.notice{background:#eef5ff;padding:15px;border-radius:10px;margin-bottom:20px}
+.student{background:#fff;border-radius:12px;padding:20px;margin:18px 0;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+label{font-weight:600;font-size:14px}input,textarea{width:100%;box-sizing:border-box;padding:10px;margin:6px 0 12px;border:1px solid #ccd3df;border-radius:7px}
+button{border:0;border-radius:7px;padding:10px 16px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer}
+.delete{background:#dc3545;margin-left:8px}.empty{text-align:center;padding:35px;color:#64748b;background:#fff;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="header-brand"><img src="logo.png" alt="EduGuide Education Logo"><span class="brand-text">EduGuide Education</span></div>
+<div class="nav">
+<a href="dashboard.html">Dashboard</a><a href="courses.html">Courses</a>
+<a href="admin.html">Admin</a><a class="logout" href="logout.html">Logout</a>
+</div></div>
+
+<div class="container">
+<h1>Admin - Student Management</h1>
+<div class="notice"><b>Admin View:</b> All registered students are listed below. You can update their</div>
+<div id="students"></div>
+</div>
+
+<script>
+function getUsers(){
+  return JSON.parse(localStorage.getItem('eduguide_users') || '[]');
+}
+function saveUsers(users){localStorage.setItem('eduguide_users',JSON.stringify(users));}
+function esc(v){return String(v||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+
+function render(){
+ const users=getUsers(), box=document.getElementById('students');
+ if(!users.length){box.innerHTML='<div class="empty">No students have registered yet.</div>';return;}
+ box.innerHTML=users.map((u,i)=>`
+ <div class="student">
+   <h2>${esc(u.name||'Student')}</h2>
+   <p><b>Student ID:</b> ${esc(u.studentId||'')}</p>
+   <p><b>Email:</b> ${esc(u.email||'')}</p>
+   <div class="grid">
+    
+    <div><label>Results</label><textarea id="result${i}" rows="3" placeholder="Enter result details">${esc(u.results||'')}</textarea></div>
+    <div><label>Subjects</label><textarea id="sub${i}" rows="3" placeholder="Tamil, English, Maths">${esc(u.subjects||'')}</textarea></div>
+   </div>
+   <button onclick="updateStudent(${i})">Save Student Details</button>
+   <button class="delete" onclick="deleteStudent(${i})">Remove Student</button>
+ </div>`).join('');
+}
+function updateStudent(i){
+ const users=getUsers();
+ users[i].</script>
+</body></html>

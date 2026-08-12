@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logout - EduGuide Education</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.logout-box{max-width:520px;margin:100px auto;text-align:center}
+.logout-box img{width:230px;height:75px;object-fit:contain}
+.logout-box h1{color:#173b7a;margin-top:25px}
+.logout-box p{color:#64748b;font-size:18px;margin:18px 0 28px}
+.login-btn{background:#2563eb;color:white;text-decoration:none;padding:12px 25px;border-radius:8px;font-weight:bold;display:inline-block}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="card logout-box">
+<img src="logo.png" alt="EduGuide Education Logo">
+<h1>You have been logged out</h1>
+<p>Your EduGuide session has ended successfully.</p>
+<a class="login-btn" href="login.html">Login Again</a>
+</div>
+</div>
+<script>
+localStorage.removeItem('eg_current_role');
+localStorage.removeItem('eg_current_id');
+</script>
+</body>
+</html>

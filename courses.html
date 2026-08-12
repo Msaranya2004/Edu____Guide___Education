@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduGuide Education - Courses</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f5f7fb;color:#222}
+.header{background:#fff;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.header img{width:230px;height:72px;object-fit:contain}
+.nav a{margin:0 8px;text-decoration:none;color:#333;font-weight:600}
+.logout-btn{background:#dc3545;color:#fff!important;padding:9px 15px;border-radius:6px}
+.container{max-width:1100px;margin:35px auto;padding:0 20px}
+h1{text-align:center;color:#173b7a}
+.add-box{background:#fff;padding:22px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);margin-bottom:25px}
+input,textarea{width:100%;box-sizing:border-box;padding:11px;margin:7px 0;border:1px solid #ccd3df;border-radius:7px}
+button{background:#2563eb;color:#fff;border:0;padding:11px 20px;border-radius:7px;cursor:pointer;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card h3{margin-top:0;color:#1e40af}
+.card button{background:#dc3545;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-brand"><img src="logo.png" alt="EduGuide Education Logo"><span class="brand-text">EduGuide Education</span></div>
+  <div class="nav">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="courses.html">Courses</a>
+    <a class="logout-btn" href="logout.html">Logout</a>
+  </div>
+</div>
+<div class="container">
+<h1>Courses</h1>
+<div class="add-box">
+<h2>+ Add Course</h2>
+<input id="courseName" placeholder="Course Name">
+<input id="courseCode" placeholder="Course Code">
+<textarea id="courseDesc" placeholder="Course Description"></textarea>
+<button onclick="addCourse()">Add Course</button>
+</div>
+<div id="courseList" class="grid"></div>
+</div>
+<script>
+let courses = JSON.parse(localStorage.getItem('eduguide_courses') || 'null') || [
+ {name:'Tamil',code:'TAM101',desc:'Tamil language course'},
+ {name:'English',code:'ENG101',desc:'English language course'},
+ {name:'Mathematics',code:'MAT101',desc:'Mathematics course'}
+];
+function save(){localStorage.setItem('eduguide_courses',JSON.stringify(courses));}
+function render(){
+ const list=document.getElementById('courseList');
+ list.innerHTML='';
+ courses.forEach((c,i)=>{
+   list.innerHTML += `<div class="card"><h3>${escapeHtml(c.name)}</h3><b>${escapeHtml(c.code)}</b><p>${escapeHtml(c.desc)}</p><button onclick="removeCourse(${i})">Remove</button></div>`;
+ });
+}
+function addCourse(){
+ const name=document.getElementById('courseName').value.trim();
+ const code=document.getElementById('courseCode').value.trim() || 'COURSE';
+ const desc=document.getElementById('courseDesc').value.trim() || 'Course details';
+ if(!name){alert('Please enter course name');return;}
+ courses.push({name,code,desc}); save(); render();
+ document.getElementById('courseName').value='';
+ document.getElementById('courseCode').value='';
+ document.getElementById('courseDesc').value='';
+ alert('Course added successfully!');
+}
+function removeCourse(i){courses.splice(i,1);save();render();}
+function escapeHtml(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+render();
+</script>
+</body>
+</html>

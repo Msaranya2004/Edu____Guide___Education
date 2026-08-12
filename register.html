@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register | EduGuide</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="auth">
+  <div class="box">
+    <h1>Create Student Account</h1>
+    <form id="regForm" autocomplete="off">
+      <input id="rname" name="full_name" type="text" placeholder="Full Name" autocomplete="name" required>
+      <input id="rid" name="student_id" type="text" placeholder="Student ID (e.g. STU001)" autocomplete="off" required>
+      <input id="remail" name="email" type="email" placeholder="Email Address" autocomplete="email" required>
+      <input id="rpass" name="password" type="password" placeholder="Password" autocomplete="new-password" required>
+      <button class="btn" type="submit">Register</button>
+    </form>
+    <p id="msg"></p>
+    <a href="login.html">Already registered? Login</a>
+  </div>
+</main>
+<script src="script.js"></script>
+
+<script>
+(function(){
+ const form=document.querySelector('form');
+ if(!form || form.dataset.userStore) return;
+ form.dataset.userStore='1';
+ form.addEventListener('submit',function(){
+   const inputs=[...form.querySelectorAll('input')];
+   const val=(keys)=>{let x=inputs.find(i=>keys.some(k=>(i.name||'').toLowerCase().includes(k)||(i.id||'').toLowerCase().includes(k)));return x?x.value.trim():''};
+   const user={name:val(['name','fullname']),studentId:val(['student','id']),email:val(['email']),password:val(['password']),address:'',results:'',subjects:'',loggedIn:false};
+   if(user.email){
+     const users=JSON.parse(localStorage.getItem('eduguide_users')||'[]');
+     const old=users.findIndex(u=>u.email.toLowerCase()===user.email.toLowerCase());
+     if(old>=0) users[old]={...users[old],...user}; else users.push(user);
+     localStorage.setItem('eduguide_users',JSON.stringify(users));
+   }
+ });
+})();
+</script>
+</body>
+</html>
